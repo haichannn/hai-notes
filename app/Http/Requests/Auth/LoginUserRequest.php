@@ -1,12 +1,12 @@
 <?php
 
-namespace App\Http\Requests;
+namespace App\Http\Requests\Auth;
 
 use App\Exceptions\CustomException;
 use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
 
-class StoreNotesRequest extends FormRequest
+class LoginUserRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -24,13 +24,27 @@ class StoreNotesRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'title' => 'required|string|max:255',
-            'content' => 'string|nullable'
+            'email' => 'required|string|email:rfc,dns|exists:users,email',
+            'password' => 'required|string|min:8',
         ];
     }
 
     public function failedValidation(Validator $validator): void
     {
         throw new CustomException('Validation error', 422, $validator->errors());
+    }
+
+    public function messages(): array
+    {
+        return [
+            'email.email' => 'Format email harus benar',
+            'email.required' => 'Kolom email wajib di isi',
+            'email.string' => 'Kolom email harus berupa huruf alfabet',
+            'email.unique' => 'Email sudah terdaftar',
+
+            'password.required' => 'Kolom password wajib di isi',
+            'password.min' => 'Password minimal 8 karakter',
+
+        ];
     }
 }

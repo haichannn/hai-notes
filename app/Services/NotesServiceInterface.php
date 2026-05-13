@@ -2,13 +2,14 @@
 
 namespace App\Services;
 
-use Illuminate\Http\JsonResponse;
+use App\Http\Resources\NotesCollection;
+use App\Http\Resources\NotesResource;
 
 interface NotesServiceInterface
 {
-    public function getNotes(): JsonResponse;
-    public function getNoteById(string $id): JsonResponse;
-    public function createNote(array $data): JsonResponse;
-    public function updateNote(array $data, string $id): JsonResponse;
-    public function deleteNote(string $id): JsonResponse;
+    public function getNotes(): NotesCollection;
+    public function getNoteById(string $id): NotesResource;
+    public function createNote(array $data): NotesResource;
+    public function updateNote(array $data, string $id): NotesResource;
+    public function deleteNote(string $id): bool;
 }

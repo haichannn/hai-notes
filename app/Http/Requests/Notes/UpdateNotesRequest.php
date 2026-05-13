@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Requests;
+namespace App\Http\Requests\Notes;
 
 use App\Exceptions\CustomException;
 use Illuminate\Contracts\Validation\Validator;

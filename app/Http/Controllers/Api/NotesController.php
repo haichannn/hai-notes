@@ -3,23 +3,30 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\StoreNotesRequest;
-use App\Http\Requests\UpdateNotesRequest;
+use App\Http\Requests\Notes\{StoreNotesRequest, UpdateNotesRequest};
 use App\Services\NotesServiceInterface;
-use Illuminate\Http\JsonResponse;
+use App\Traits\ResponseTrait;
+use Illuminate\Http\{Response, JsonResponse};
 
 class NotesController extends Controller
 {
-    public function __construct(
-        protected NotesServiceInterface $service
-    ) {}
+    use ResponseTrait;
+
+    private $service;
+
+    public function __construct(NotesServiceInterface $service)
+    {
+        $this->service = $service;
+    }
 
     /**
      * Display a listing of the resource.
      */
     public function index(): JsonResponse
     {
-        return $this->service->getNotes();
+        $listNotesProcess = $this->service->getNotes();
+
+        return $this->success(200, 'Berhasil mengambil data catatan', $listNotesProcess);
     }
 
     /**
@@ -27,7 +34,9 @@ class NotesController extends Controller
      */
     public function store(StoreNotesRequest $request): JsonResponse
     {
-        return $this->service->createNote($request->validated());
+        $createNoteProcess = $this->service->createNote($request->validated());
+
+        return $this->success(201, 'Berhasil membuat catatan baru', $createNoteProcess);
     }
 
     /**
@@ -35,7 +44,9 @@ class NotesController extends Controller
      */
     public function show(string $id): JsonResponse
     {
-        return $this->service->getNoteById($id);
+        $showNotesProcess = $this->service->getNoteById($id);
+
+        return $this->success(200, 'Berhasil mengambil data catatan', $showNotesProcess);
     }
 
     /**
@@ -43,14 +54,18 @@ class NotesController extends Controller
      */
     public function update(UpdateNotesRequest $request, string $id): JsonResponse
     {
-        return $this->service->updateNote($request->validated(), $id);
+        $updateNotesProcess = $this->service->updateNote($request->validated(), $id);
+
+        return $this->success(200, 'Berhasil memperbarui catatan', $updateNotesProcess);
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id): JsonResponse
+    public function destroy(string $id): Response
     {
-        return $this->service->deleteNote($id);
+        $deleteNotesProcess = $this->service->deleteNote($id);
+
+        return response()->noContent(204);
     }
 }
