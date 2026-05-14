@@ -2,17 +2,15 @@
 
 namespace App\Services;
 
-use App\Exceptions\CustomException;
-use App\Http\Resources\{NotesCollection, NotesResource};
+use App\Http\Resources\{
+    NotesCollection,
+    NotesResource
+};
 use App\Repository\NotesRepositoryInterface;
 use App\Services\NotesServiceInterface;
-use App\Traits\ResponseTrait;
-use Illuminate\Support\Facades\Log;
 
 class NotesService implements NotesServiceInterface
 {
-    use ResponseTrait;
-
     private $repository;
 
     public function __construct(NotesRepositoryInterface $repository)
@@ -41,11 +39,7 @@ class NotesService implements NotesServiceInterface
     // Update Note
     public function updateNote(array $data, string $id): NotesResource
     {
-        $updated = $this->repository->update($data, $id);
-
-        if (!$updated) {
-            throw new CustomException('Gagal memperbarui catatan', 400);
-        }
+        $this->repository->update($data, $id);
 
         return new NotesResource($this->repository->findById($id));
     }

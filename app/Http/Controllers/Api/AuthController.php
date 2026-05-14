@@ -8,13 +8,13 @@ use App\Http\Requests\Auth\{
     RegisterUserRequest
 };
 use App\Services\AuthService;
-use App\Traits\ResponseTrait;
-use Illuminate\Http\{JsonResponse, Response};
+use Illuminate\Http\{
+    JsonResponse,
+    Response
+};
 
 class AuthController extends Controller
 {
-    use ResponseTrait;
-
     private $service;
 
     public function __construct(AuthService $service)
@@ -26,14 +26,14 @@ class AuthController extends Controller
     {
         $userRegisterProcess = $this->service->registerProcess($request->validated());
 
-        return $this->success(201, 'Akun berhasil dibuat', $userRegisterProcess);
+        return response()->json(["data" => $userRegisterProcess], 201);
     }
 
     public function login(LoginUserRequest $request): JsonResponse
     {
         $userLoginProcess = $this->service->loginProcess($request->validated());
 
-        return $this->success(200, 'Login berhasil', $userLoginProcess);
+        return response()->json(["data" => $userLoginProcess], 200);
     }
     public function logout(): Response
     {

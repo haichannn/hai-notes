@@ -2,9 +2,9 @@
 
 namespace App\Http\Requests\Notes;
 
-use App\Exceptions\CustomException;
 use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Http\Exceptions\HttpResponseException;
 
 class StoreNotesRequest extends FormRequest
 {
@@ -25,12 +25,16 @@ class StoreNotesRequest extends FormRequest
     {
         return [
             'title' => 'required|string|max:255',
-            'content' => 'string|nullable'
+            'content' => 'string|nullable',
         ];
     }
 
-    public function failedValidation(Validator $validator): void
+    protected function failedValidation(Validator $validator): void
     {
-        throw new CustomException('Validation error', 422, $validator->errors());
+        throw new HttpResponseException(
+            response()->json([
+                "errors" => $validator->errors(),
+            ], 422)
+        );
     }
 }

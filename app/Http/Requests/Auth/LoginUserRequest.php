@@ -2,9 +2,9 @@
 
 namespace App\Http\Requests\Auth;
 
-use App\Exceptions\CustomException;
 use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Http\Exceptions\HttpResponseException;
 
 class LoginUserRequest extends FormRequest
 {
@@ -29,10 +29,15 @@ class LoginUserRequest extends FormRequest
         ];
     }
 
-    public function failedValidation(Validator $validator): void
+    protected function failedValidation(Validator $validator): void
     {
-        throw new CustomException('Validation error', 422, $validator->errors());
+        throw new HttpResponseException(
+            response()->json([
+                "errors" => $validator->errors(),
+            ])
+        );
     }
+
 
     public function messages(): array
     {

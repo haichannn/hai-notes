@@ -3,16 +3,13 @@
 namespace App\Services;
 
 use App\Events\UserRegistered;
-use App\Exceptions\CustomException;
 use App\Http\Resources\Auth\RegisterResource;
 use App\Models\User;
-use App\Traits\ResponseTrait;
+use Illuminate\Http\Exceptions\HttpResponseException;
 use Illuminate\Support\Facades\Auth;
 
 class AuthService
 {
-    use ResponseTrait;
-
     private $model;
 
     /**
@@ -40,16 +37,25 @@ class AuthService
             'password' => $data['password'],
         ]);
 
+        // Jika password atau email salah
         if (!$checkCredential) {
-            throw new CustomException('Email atau password salah', 401);
+            throw new HttpResponseException(
+                response()->json([
+                    "errors" => [
+                        "message" => "email atau password salah",
+                    ],
+                ], 401)
+            );
         }
 
         $createToken = Auth::user()->createToken('user-token')->plainTextToken;
 
-        return [
+        $responseData = [
             'token' => $createToken,
             'token_type' => 'Bearer',
         ];
+
+        return $responseData;
     }
 
     public function logoutProcess()

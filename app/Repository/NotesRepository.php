@@ -2,10 +2,10 @@
 
 namespace App\Repository;
 
-use App\Exceptions\CustomException;
 use App\Models\Notes;
 use App\Repository\NotesRepositoryInterface;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Http\Exceptions\HttpResponseException;
 use Illuminate\Support\Collection;
 
 class NotesRepository implements NotesRepositoryInterface
@@ -32,7 +32,7 @@ class NotesRepository implements NotesRepositoryInterface
         $findNote = $this->model->find($id);
 
         if (!$findNote) {
-            throw new CustomException('Catatan tidak ditemukan', 404);
+            throw new HttpResponseException(response()->noContent(404));
         }
 
         return $findNote;

@@ -3,15 +3,18 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Notes\{StoreNotesRequest, UpdateNotesRequest};
+use App\Http\Requests\Notes\{
+    StoreNotesRequest,
+    UpdateNotesRequest
+};
 use App\Services\NotesServiceInterface;
-use App\Traits\ResponseTrait;
-use Illuminate\Http\{Response, JsonResponse};
+use Illuminate\Http\{
+    Response,
+    JsonResponse
+};
 
 class NotesController extends Controller
 {
-    use ResponseTrait;
-
     private $service;
 
     public function __construct(NotesServiceInterface $service)
@@ -26,7 +29,7 @@ class NotesController extends Controller
     {
         $listNotesProcess = $this->service->getNotes();
 
-        return $this->success(200, 'Berhasil mengambil data catatan', $listNotesProcess);
+        return response()->json(["data" => $listNotesProcess], 200);
     }
 
     /**
@@ -36,7 +39,7 @@ class NotesController extends Controller
     {
         $createNoteProcess = $this->service->createNote($request->validated());
 
-        return $this->success(201, 'Berhasil membuat catatan baru', $createNoteProcess);
+        return response()->json(["data" => $createNoteProcess], 201);
     }
 
     /**
@@ -46,7 +49,7 @@ class NotesController extends Controller
     {
         $showNotesProcess = $this->service->getNoteById($id);
 
-        return $this->success(200, 'Berhasil mengambil data catatan', $showNotesProcess);
+        return response()->json(["data" => $showNotesProcess], 200);
     }
 
     /**
@@ -56,7 +59,7 @@ class NotesController extends Controller
     {
         $updateNotesProcess = $this->service->updateNote($request->validated(), $id);
 
-        return $this->success(200, 'Berhasil memperbarui catatan', $updateNotesProcess);
+        return response()->json(["data" => $updateNotesProcess], 200);
     }
 
     /**
