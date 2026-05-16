@@ -13,11 +13,6 @@ class NotesSeeder extends Seeder
      */
     public function run(): void
     {
-        Notes::create([
-            'title' => 'Belajar Laravel',
-            'content' => 'Belajar laravel asik'
-        ]);
-
-        Notes::factory(5)->create();
+        Notes::factory()->count(10)->create();
     }
 }

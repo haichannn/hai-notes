@@ -10,8 +10,8 @@ class Notes extends Model
     /** @use HasFactory<\Database\Factories\NotesFactory> */
     use HasFactory;
 
-    protected  $fillable = [
-        "title",
-        "content"
+    protected $fillable = [
+        'title',
+        'content'
     ];
 }

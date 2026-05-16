@@ -2,54 +2,51 @@
 
 namespace App\Services;
 
-use App\Http\Resources\NotesCollection;
-use App\Http\Resources\NotesResource;
+use App\Http\Resources\{
+    NotesCollection,
+    NotesResource
+};
 use App\Repository\NotesRepositoryInterface;
 use App\Services\NotesServiceInterface;
-use App\Traits\ResponseTrait;
-use Illuminate\Http\JsonResponse;
 
 class NotesService implements NotesServiceInterface
 {
-    use ResponseTrait;
+    private $repository;
 
-    public function __construct(
-        protected NotesRepositoryInterface $repository
-    ) {}
+    public function __construct(NotesRepositoryInterface $repository)
+    {
+        $this->repository = $repository;
+    }
 
     // Get all notes
-    public function getNotes(): JsonResponse
+    public function getNotes(): NotesCollection
     {
-        return $this->success(200, 'Notes fetched successfully', new NotesCollection($this->repository->list()));
+        return new NotesCollection($this->repository->list());
     }
 
     // Get note by id
-    public function getNoteById($id): JsonResponse
+    public function getNoteById(string $id): NotesResource
     {
-        return $this->success(200, 'Notes fetched successfully', new NotesResource($this->repository->findById($id)));
+        return new NotesResource($this->repository->findById($id));
     }
 
     // Add Note
-    public function createNote(array $data): JsonResponse
+    public function createNote(array $data): NotesResource
     {
-        return $this->success(201, 'Notes created successfully', new NotesResource($this->repository->create($data)));
+        return new NotesResource($this->repository->create($data));
     }
 
     // Update Note
-    public function updateNote(array $data, $id): JsonResponse
+    public function updateNote(array $data, string $id): NotesResource
     {
-        $updated = $this->repository->update($data, $id);
+        $this->repository->update($data, $id);
 
-        if ($updated) {
-            return $this->success(200, 'Notes updated successfully', new NotesResource($this->repository->findById($id)));
-        }
+        return new NotesResource($this->repository->findById($id));
     }
 
     // Delete Note
-    public function deleteNote($id): JsonResponse
+    public function deleteNote(string $id): bool
     {
-        $this->repository->remove($id);
-
-        return $this->success(200, 'Notes deleted successfully');
+        return $this->repository->remove($id);
     }
 }
