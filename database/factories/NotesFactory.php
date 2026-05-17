@@ -4,6 +4,7 @@ namespace Database\Factories;
 
 use App\Models\Notes;
 use Illuminate\Database\Eloquent\Factories\Factory;
+use App\Models\User;
 
 /**
  * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Notes>
@@ -20,8 +21,9 @@ class NotesFactory extends Factory
     public function definition(): array
     {
         return [
-            'title' => fake()->sentence('3'),
-            'content' => fake()->paragraph('3')
+            'user_id' => User::factory(),
+            'title' => fake()->sentence(3),
+            'content' => fake()->paragraph(3)
         ];
     }
 }

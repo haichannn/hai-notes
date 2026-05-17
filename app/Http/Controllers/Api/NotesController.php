@@ -7,7 +7,8 @@ use App\Http\Requests\Notes\{
     StoreNotesRequest,
     UpdateNotesRequest
 };
-use App\Services\NotesServiceInterface;
+use App\Models\Notes;
+use App\Services\NotesService;
 use Illuminate\Http\{
     Response,
     JsonResponse
@@ -17,9 +18,10 @@ class NotesController extends Controller
 {
     private $service;
 
-    public function __construct(NotesServiceInterface $service)
+    public function __construct(NotesService $service)
     {
         $this->service = $service;
+        $this->authorizeResource(Notes::class, 'note');
     }
 
     /**
@@ -45,9 +47,9 @@ class NotesController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $id): JsonResponse
+    public function show(Notes $note): JsonResponse
     {
-        $showNotesProcess = $this->service->getNoteById($id);
+        $showNotesProcess = $this->service->getNote($note);
 
         return response()->json(["data" => $showNotesProcess], 200);
     }
@@ -55,9 +57,9 @@ class NotesController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(UpdateNotesRequest $request, string $id): JsonResponse
+    public function update(UpdateNotesRequest $request, Notes $note): JsonResponse
     {
-        $updateNotesProcess = $this->service->updateNote($request->validated(), $id);
+        $updateNotesProcess = $this->service->updateNote($request->validated(), $note);
 
         return response()->json(["data" => $updateNotesProcess], 200);
     }
@@ -65,9 +67,9 @@ class NotesController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id): Response
+    public function destroy(Notes $note): Response
     {
-        $deleteNotesProcess = $this->service->deleteNote($id);
+        $this->service->deleteNote($note);
 
         return response()->noContent(204);
     }

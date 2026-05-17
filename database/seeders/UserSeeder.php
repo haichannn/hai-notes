@@ -13,6 +13,16 @@ class UserSeeder extends Seeder
      */
     public function run(): void
     {
-        User::factory()->count(3)->create();
+        User::create([
+            "name" => "admin",
+            "email" => "admin@gmail.com",
+            "password" => "admin123"
+        ]);
+
+        User::create([
+            "name" => "haikal",
+            "email" => "muhammadhaichal105@gmail.com",
+            "password" => "admin123"
+        ]);
     }
 }

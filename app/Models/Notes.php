@@ -12,6 +12,11 @@ class Notes extends Model
 
     protected $fillable = [
         'title',
-        'content'
+        'content',
     ];
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
 }

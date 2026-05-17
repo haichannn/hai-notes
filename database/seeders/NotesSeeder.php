@@ -3,7 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\Notes;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use App\Models\User;
 use Illuminate\Database\Seeder;
 
 class NotesSeeder extends Seeder
@@ -13,6 +13,6 @@ class NotesSeeder extends Seeder
      */
     public function run(): void
     {
-        Notes::factory()->count(10)->create();
+        Notes::factory()->count(10)->recycle(User::all())->create();
     }
 }

@@ -6,47 +6,49 @@ use App\Http\Resources\{
     NotesCollection,
     NotesResource
 };
-use App\Repository\NotesRepositoryInterface;
-use App\Services\NotesServiceInterface;
+use App\Models\Notes;
+use Illuminate\Support\Facades\Auth;
 
-class NotesService implements NotesServiceInterface
+class NotesService
 {
-    private $repository;
+    private $model;
 
-    public function __construct(NotesRepositoryInterface $repository)
+    public function __construct(Notes $model)
     {
-        $this->repository = $repository;
+        $this->model = $model;
     }
 
-    // Get all notes
+    // Get all notes for the authenticated user
     public function getNotes(): NotesCollection
     {
-        return new NotesCollection($this->repository->list());
+        return new NotesCollection(Auth::user()->notes);
     }
 
-    // Get note by id
-    public function getNoteById(string $id): NotesResource
+    // Get note by instance (already authorized by Policy in Controller)
+    public function getNote(Notes $note): NotesResource
     {
-        return new NotesResource($this->repository->findById($id));
+        return new NotesResource($note);
     }
 
-    // Add Note
+    // Add Note for the authenticated user
     public function createNote(array $data): NotesResource
     {
-        return new NotesResource($this->repository->create($data));
+        $note = Auth::user()->notes()->create($data);
+
+        return new NotesResource($note);
     }
 
     // Update Note
-    public function updateNote(array $data, string $id): NotesResource
+    public function updateNote(array $data, Notes $note): NotesResource
     {
-        $this->repository->update($data, $id);
+        $note->update($data);
 
-        return new NotesResource($this->repository->findById($id));
+        return new NotesResource($note);
     }
 
     // Delete Note
-    public function deleteNote(string $id): bool
+    public function deleteNote(Notes $note): bool
     {
-        return $this->repository->remove($id);
+        return $note->delete();
     }
 }

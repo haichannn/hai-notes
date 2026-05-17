@@ -12,10 +12,6 @@ Route::controller(AuthController::class)->group(function () {
     Route::post('/logout', 'logout')->middleware('auth:sanctum');
 });
 
-Route::controller(NotesController::class)->middleware(['auth:sanctum'])->group(function () {
-    Route::get('/notes', 'index');
-    Route::get('/notes/{id}', 'show')->whereNumber('id');
-    Route::post('/notes', 'store');
-    Route::patch('/notes/{id}', 'update')->whereNumber('id');
-    Route::delete('/notes/{id}', 'destroy')->whereNumber('id');
+Route::middleware(['auth:sanctum'])->group(function () {
+    Route::apiResource('notes', NotesController::class);
 });
